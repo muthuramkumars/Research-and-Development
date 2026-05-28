@@ -3,3 +3,6 @@ __pycache__/
 *.json
 *.arrow
 flowers-102-dataset/
+*.arrow
+flowers-102-dataset/
+flowers-102-resized-64/
