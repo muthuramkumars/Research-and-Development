@@ -17,7 +17,7 @@ from pyannote.audio import Model
 from pyannote.audio.pipelines import VoiceActivityDetection
 
 
-HF_TOKEN = os.environ.get("HUGGINGFACE_ACCESS_TOKEN", "HF_TOKEN_REMOVED")
+HF_TOKEN = os.environ.get("HUGGINGFACE_ACCESS_TOKEN", "")
 
 
 def build_vad_pipeline() -> VoiceActivityDetection:
