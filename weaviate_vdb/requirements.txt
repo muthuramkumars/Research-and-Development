@@ -1,0 +1,7 @@
+# requirements.txt
+weaviate-client==4.9.6
+numpy
+requests
+rich
+streamlit
+plotly

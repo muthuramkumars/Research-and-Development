@@ -1,0 +1,99 @@
+# docker-compose.yml
+version: '3.8'
+
+services:
+  weaviate-node-1:
+    image: cr.weaviate.io/semitechnologies/weaviate:1.28.4
+    hostname: weaviate-node-1
+    command:
+      - --host=0.0.0.0
+      - --port=8080
+      - --scheme=http
+    ports:
+      - "8080:8080"
+      - "50051:50051"   # gRPC
+      - "2112:2112"     # Prometheus metrics
+    environment:
+      QUERY_DEFAULTS_LIMIT: 25
+      AUTHENTICATION_ANONYMOUS_ACCESS_ENABLED: 'true'
+      PERSISTENCE_DATA_PATH: '/var/lib/weaviate'
+      DEFAULT_VECTORIZER_MODULE: 'none'
+      CLUSTER_HOSTNAME: 'node1'
+      CLUSTER_GOSSIP_BIND_PORT: '7946'
+      CLUSTER_DATA_BIND_PORT: '7947'
+      CLUSTER_JOIN: 'weaviate-node-1:7946,weaviate-node-2:7946,weaviate-node-3:7946'
+      RAFT_JOIN: 'weaviate-node-1:8300,weaviate-node-2:8300,weaviate-node-3:8300'
+      RAFT_BOOTSTRAP_EXPECT: 3
+      PROMETHEUS_MONITORING_ENABLED: 'true'
+      LOG_LEVEL: 'debug'
+    volumes:
+      - weaviate-data-1:/var/lib/weaviate
+    networks:
+      - weaviate-cluster
+
+  weaviate-node-2:
+    image: cr.weaviate.io/semitechnologies/weaviate:1.28.4
+    hostname: weaviate-node-2
+    command:
+      - --host=0.0.0.0
+      - --port=8080
+      - --scheme=http
+    ports:
+      - "8081:8080"
+      - "50052:50051"
+      - "2113:2112"
+    environment:
+      QUERY_DEFAULTS_LIMIT: 25
+      AUTHENTICATION_ANONYMOUS_ACCESS_ENABLED: 'true'
+      PERSISTENCE_DATA_PATH: '/var/lib/weaviate'
+      DEFAULT_VECTORIZER_MODULE: 'none'
+      CLUSTER_HOSTNAME: 'node2'
+      CLUSTER_GOSSIP_BIND_PORT: '7946'
+      CLUSTER_DATA_BIND_PORT: '7947'
+      CLUSTER_JOIN: 'weaviate-node-1:7946,weaviate-node-2:7946,weaviate-node-3:7946'
+      RAFT_JOIN: 'weaviate-node-1:8300,weaviate-node-2:8300,weaviate-node-3:8300'
+      RAFT_BOOTSTRAP_EXPECT: 3
+      PROMETHEUS_MONITORING_ENABLED: 'true'
+      LOG_LEVEL: 'debug'
+    volumes:
+      - weaviate-data-2:/var/lib/weaviate
+    networks:
+      - weaviate-cluster
+
+  weaviate-node-3:
+    image: cr.weaviate.io/semitechnologies/weaviate:1.28.4
+    hostname: weaviate-node-3
+    command:
+      - --host=0.0.0.0
+      - --port=8080
+      - --scheme=http
+    ports:
+      - "8082:8080"
+      - "50053:50051"
+      - "2114:2112"
+    environment:
+      QUERY_DEFAULTS_LIMIT: 25
+      AUTHENTICATION_ANONYMOUS_ACCESS_ENABLED: 'true'
+      PERSISTENCE_DATA_PATH: '/var/lib/weaviate'
+      DEFAULT_VECTORIZER_MODULE: 'none'
+      CLUSTER_HOSTNAME: 'node3'
+      CLUSTER_GOSSIP_BIND_PORT: '7946'
+      CLUSTER_DATA_BIND_PORT: '7947'
+      CLUSTER_JOIN: 'weaviate-node-1:7946,weaviate-node-2:7946,weaviate-node-3:7946'
+      RAFT_JOIN: 'weaviate-node-1:8300,weaviate-node-2:8300,weaviate-node-3:8300'
+      RAFT_BOOTSTRAP_EXPECT: 3
+      PROMETHEUS_MONITORING_ENABLED: 'true'
+      LOG_LEVEL: 'debug'
+    volumes:
+      - weaviate-data-3:/var/lib/weaviate
+    networks:
+      - weaviate-cluster
+
+volumes:
+  weaviate-data-1:
+  weaviate-data-2:
+  weaviate-data-3:
+
+networks:
+  weaviate-cluster:
+    driver: bridge
